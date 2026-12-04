@@ -4,13 +4,13 @@
 [![Rank](https://make.fun/badge/u-janzen-madsen-2-undervisited-radar-rank-the-next-3384a9d4/Auuuaa/u-janzen-madsen-2-undervisited-radar-rank-the-next-3384a9d4-entry/rank.svg)](https://make.fun/bounty/u-janzen-madsen-2-undervisited-radar-rank-the-next-3384a9d4/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-janzen-madsen-2-undervisited-radar-rank-the-next-3384a9d4)
 [![Reward](https://make.fun/badge/u-janzen-madsen-2-undervisited-radar-rank-the-next-3384a9d4/Auuuaa/u-janzen-madsen-2-undervisited-radar-rank-the-next-3384a9d4-entry/reward.svg)](https://make.fun/bounty/u-janzen-madsen-2-undervisited-radar-rank-the-next-3384a9d4?utm_source=github&utm_medium=readme&utm_campaign=u-janzen-madsen-2-undervisited-radar-rank-the-next-3384a9d4)
 
-Entry for the **Undervisited Radar** bounty: rank the next Roblox breakout among games under 25,000 visits.
+Entry for the **Undervisited Radar** bounty: pick the next Roblox breakout among games under 25,000 visits.
 
 ## How it works
 
-`main.ts` (Node.js 22, stdlib only, fully deterministic) reads a snapshot from `/input/<id>.in` and writes `{"ranked": [...]}` to `/output/<id>.out`.
+`main.ts` (Node.js 22, standard library only, fully deterministic) reads a snapshot from `/input/<id>.in` and writes `{"ranked": [...]}` to `/output/<id>.out`.
 
-The model is a logistic scorer fitted on the 12 public practice snapshots. For each eligible game it looks at:
+The scorer is a logistic model fitted on the 12 public practice snapshots. For each eligible game it weighs:
 
 - **Smooth growth** — the log-linear fit of daily visits over 14 days. A clean exponential rise (high R²) is the strongest breakout signal; a one-day spike that fades scores low.
 - **Trusted slope** — the growth slope only counts when the fit is trustworthy (slope × R² interaction), and a high recent level amplifies it.
